@@ -1,0 +1,160 @@
+const express = require('express')
+const app = express()
+
+const banco = require('pg')
+const client = new banco.Client({
+    connectionString: "postgresql://postgres:rRt1377qjdJrFSy2@db.yxvzcxomiaqodmbpueyd.supabase.co:5432/postgres",
+    ssl: { rejectUnauthorized: false }
+})
+
+client.connect(err=>{
+    if(err){
+        console.error("Erro ao conectar com banco de dados: ", err.stack)
+    }
+    else{
+        console.log("Banco conectado")
+    }
+})
+
+app.listen(8081, function(){
+    console.log("Servidor rodando")
+})
+
+app.get("/cliente", async function(req, res){
+    let result = await client.query("SELECT * FROM cliente")
+    let html = "<table border='1' cellpadding='5' cellspacing='0'>"
+    html += "<tr><th>ID</th><th>Nome</th><th>Endereço</th><th>Telefone</th><th>Email</th></tr>"
+
+    result.rows.forEach((cliente)=>{
+        html += `
+        <tr>
+            <td>${cliente.id}</td>
+            <td>${cliente.nome}</td>
+            <td>${cliente.endereço}</td>
+            <td>${cliente.telefone}</td>
+            <td>${cliente.email}</td>
+        </tr>
+        `
+    })
+
+    html += "</table>"
+    res.send(html)
+})
+
+app.get("/animal", async function(req, res){
+    let result = await client.query("SELECT * FROM animal")
+    let html = "<table border='1' cellpadding='5' cellspacing='0'>"
+    html += "<tr><th>ID</th><th>Idade</th><th>Peso</th><th>ID Cliente</th></tr>"
+
+    result.rows.forEach((animal)=>{
+        html += `
+        <tr>
+            <td>${animal.id}</td>
+            <td>${animal.idade}</td>
+            <td>${animal.peso}</td>
+            <td>${animal.id_cliente}</td>
+        </tr>
+        `
+    })
+
+    html += "</table>"
+    res.send(html)
+})
+
+app.get("/produto", async function(req, res){
+    let result = await client.query("SELECT * FROM produto")
+    let html = "<table border='1' cellpadding='5' cellspacing='0'>"
+    html += "<tr><th>Código</th><th>Descrição</th><th>Valor</th><th>CNPJ Fornecedor</th></tr>"
+
+    result.rows.forEach((produto)=>{
+        html += `
+        <tr>
+            <td>${produto.codigo}</td>
+            <td>${produto.sess_}</td>
+            <td>${produto.valor}</td>
+            <td>${produto.cnpj_fornecedor}</td>
+        </tr>
+        `
+    })
+
+    html += "</table>"
+    res.send(html)
+})
+
+app.get("/fornecedor", async function(req, res){
+    let result = await client.query("SELECT * FROM fornecedor")
+    let html = "<table border='1' cellpadding='5' cellspacing='0'>"
+    html += "<tr><th>CNPJ</th><th>Endereço</th><th>Carga</th></tr>"
+
+    result.rows.forEach((fornecedor)=>{
+        html += `
+        <tr>
+            <td>${fornecedor.cnpj}</td>
+            <td>${fornecedor.endereço}</td>
+            <td>${fornecedor.carga}</td>
+        </tr>
+        `
+    })
+
+    html += "</table>"
+    res.send(html)
+})
+
+app.get("/estoque", async function(req, res){
+    let result = await client.query("SELECT * FROM estoque")
+    let html = "<table border='1' cellpadding='5' cellspacing='0'>"
+    html += "<tr><th>Código Produto</th><th>Quantidade</th></tr>"
+
+    result.rows.forEach((estoque)=>{
+        html += `
+        <tr>
+            <td>${estoque.codigo_produto}</td>
+            <td>${estoque.quantidade}</td>
+        </tr>
+        `
+    })
+
+    html += "</table>"
+    res.send(html)
+})
+
+app.get("/funcionario", async function(req, res){
+    let result = await client.query("SELECT * FROM funcionario")
+    let html = "<table border='1' cellpadding='5' cellspacing='0'>"
+    html += "<tr><th>ID</th><th>Nome</th><th>Telefone</th><th>Cargo</th></tr>"
+
+    result.rows.forEach((func)=>{
+        html += `
+        <tr>
+            <td>${func.id}</td>
+            <td>${func.nome}</td>
+            <td>${func.telefone}</td>
+            <td>${func.cargo}</td>
+        </tr>
+        `
+    })
+
+    html += "</table>"
+    res.send(html)
+})
+
+app.get("/servicos", async function(req, res){
+    let result = await client.query("SELECT * FROM servicos")
+    let html = "<table border='1' cellpadding='5' cellspacing='0'>"
+    html += "<tr><th>ID</th><th>Horário</th><th>Valor</th><th>ID Animal</th><th>ID Cliente</th></tr>"
+
+    result.rows.forEach((serv)=>{
+        html += `
+        <tr>
+            <td>${serv.id}</td>
+            <td>${serv.horario}</td>
+            <td>${serv.valor}</td>
+            <td>${serv.id_animal}</td>
+            <td>${serv.id_cliente}</td>
+        </tr>
+        `
+    })
+
+    html += "</table>"
+    res.send(html)
+})
